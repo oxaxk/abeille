@@ -49,16 +49,17 @@
       "priceRange": "€€€"
     }
     </script>
-<script>
-  const pass = prompt("Passwort eingeben:");
-  if (pass !== "abeille2025") {
-    document.body.innerHTML = "";
-    alert("Falsches Passwort");
-  }
-</script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module">
+      const pass = prompt("Passwort eingeben:");
+      if (pass === "ABEILLE2025") {
+        import('/src/main.tsx');
+      } else {
+        document.body.innerHTML = '';
+        alert('Falsches Passwort');
+      }
+    </script>
   </body>
 </html>
